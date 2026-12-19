@@ -82,8 +82,11 @@ jobs:
           merge-multiple: true
       - name: Gabung jadi MP4
         run: |
-          ls semua-frames | head
-          ffmpeg -y -framerate 30 -i semua-frames/f-%04d.png \
+          command -v ffmpeg || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg)
+          mkdir -p urut
+          find semua-frames -name 'f-*.png' | sort | while read f; do cp "$f" urut/; done
+          ls urut | head; ls urut | wc -l
+          ffmpeg -y -framerate 30 -pattern_type glob -i 'urut/f-*.png' \
             -c:v libx264 -crf 18 -pix_fmt yuv420p hasil-render.mp4
       - uses: actions/upload-artifact@v4
         with:
