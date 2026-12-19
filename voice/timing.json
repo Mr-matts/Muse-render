@@ -1,0 +1,65 @@
+{
+ "provider": "free",
+ "voice": "id-ID",
+ "duration": 5.82,
+ "lines": [
+  {
+   "index": 0,
+   "text": "Setiap malam aku berdoa dengan sungguh-sungguh, dan Allah selalu mendengar.",
+   "start": 0,
+   "end": 5.42,
+   "words": [
+    {
+     "word": "Setiap",
+     "start": 0.0,
+     "end": 0.542
+    },
+    {
+     "word": "malam",
+     "start": 0.542,
+     "end": 1.084
+    },
+    {
+     "word": "aku",
+     "start": 1.084,
+     "end": 1.626
+    },
+    {
+     "word": "berdoa",
+     "start": 1.626,
+     "end": 2.168
+    },
+    {
+     "word": "dengan",
+     "start": 2.168,
+     "end": 2.71
+    },
+    {
+     "word": "sungguh-sungguh,",
+     "start": 2.71,
+     "end": 3.252
+    },
+    {
+     "word": "dan",
+     "start": 3.252,
+     "end": 3.794
+    },
+    {
+     "word": "Allah",
+     "start": 3.794,
+     "end": 4.336
+    },
+    {
+     "word": "selalu",
+     "start": 4.336,
+     "end": 4.878
+    },
+    {
+     "word": "mendengar.",
+     "start": 4.878,
+     "end": 5.42
+    }
+   ]
+  }
+ ]
+}

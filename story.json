@@ -1,0 +1,34 @@
+{
+ "title": "Uji Final 5 Detik",
+ "format": "vertical",
+ "fps": 30,
+ "captions": true,
+ "music": "audio/bg.mp3",
+ "musicVolume": 0.1,
+ "voice": {
+  "provider": "free",
+  "id": "id-ID"
+ },
+ "keys": [],
+ "places": [
+  {
+   "name": "the town",
+   "lines": [
+    1
+   ],
+   "build": "world:city"
+  }
+ ],
+ "beats": [
+  {
+   "line": "Setiap malam aku berdoa dengan sungguh-sungguh, dan Allah selalu mendengar.",
+   "style": "town",
+   "scene": "hikmah",
+   "seconds": 5.82
+  }
+ ],
+ "sound": {
+  "bed": "none",
+  "music": -14
+ }
+}
