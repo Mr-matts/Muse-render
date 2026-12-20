@@ -8,7 +8,7 @@ from mathutils import Vector
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete()
 scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE'
-scene.eevee.taa_render_samples = 8
+scene.eevee.taa_render_samples = 4
 scene.render.fps = 30
 scene.frame_start = 1; scene.frame_end = 930
 scene.render.resolution_x = 1080; scene.render.resolution_y = 1920
