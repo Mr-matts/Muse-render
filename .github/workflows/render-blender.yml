@@ -13,6 +13,9 @@ on:
       chunks:
         description: Jumlah job paralel (pecahan frame)
         default: "10"
+      scene_file:
+        description: File scene Blender
+        default: "scene.py"
 jobs:
   siapkan:
     runs-on: ubuntu-latest
@@ -61,7 +64,7 @@ jobs:
           mkdir -p frames
           export LIBGL_ALWAYS_SOFTWARE=1
           xvfb-run -a ./blender/blender -b --factory-startup -noaudio \
-            --python scene.py -- \
+            --python "${{ inputs.scene_file }}" -- \
             --engine "${{ inputs.engine }}" \
             --start "${{ matrix.start }}" --end "${{ matrix.end }}" \
             --output frames/
