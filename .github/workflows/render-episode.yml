@@ -1,0 +1,92 @@
+name: Render Episode Robot Ngantuk
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: Engine render
+        type: choice
+        options: [BLENDER_EEVEE, CYCLES, BLENDER_WORKBENCH]
+        default: BLENDER_EEVEE
+      total_frames:
+        description: Total frame
+        default: "930"
+      chunks:
+        description: Jumlah job paralel (pecahan frame)
+        default: "30"
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pecah.outputs.matrix }}
+    steps:
+      - id: pecah
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          total = int("${{ inputs.total_frames }}")
+          chunks = int("${{ inputs.chunks }}")
+          per = math.ceil(total / chunks)
+          items = []
+          for i in range(chunks):
+              start = i * per + 1
+              end = min(total, (i + 1) * per)
+              if start <= end:
+                  items.append({"chunk": i, "start": start, "end": end})
+          print("matrix=" + json.dumps({"include": items}))
+          PY
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.siapkan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: blender
+          key: blender-5.3.1-linux-x64
+      - name: Unduh Blender bila belum ada di cache
+        run: |
+          if [ ! -x blender/blender ]; then
+            wget -q https://mirrors.ocf.berkeley.edu/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
+            tar -xf blender-5.3.1-linux-x64.tar.xz
+            mv blender-5.3.1-linux-x64 blender
+          fi
+      - name: Pasang Xvfb dan EGL untuk EEVEE/Workbench
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y xvfb libegl1 libgl1-mesa-dri
+      - name: Render frame ${{ matrix.start }}-${{ matrix.end }}
+        run: |
+          mkdir -p frames
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a ./blender/blender -b --factory-startup -noaudio \
+            --python scene-robot-ngantuk.py -- \
+            --engine "${{ inputs.engine }}" \
+            --start "${{ matrix.start }}" --end "${{ matrix.end }}" \
+            --output frames/
+          ls frames | head
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: frames/
+          retention-days: 7
+  gabung:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: semua-frames
+          merge-multiple: true
+      - name: Gabung jadi MP4
+        run: |
+          ls semua-frames | head
+          ffmpeg -y -framerate 30 -i semua-frames/f-%04d.png \
+            -c:v libx264 -crf 18 -pix_fmt yuv420p hasil-render.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hasil-episode
+          path: hasil-render.mp4
+          retention-days: 30
